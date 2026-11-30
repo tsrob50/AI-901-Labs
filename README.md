@@ -491,6 +491,8 @@ The demos call a deployed model, and every call is billed in tokens. A Global St
 
 When you're done with the series, delete the resource group that holds your Foundry resources to stop all charges.
 
+You're responsible for all Azure charges from running the demos in your own subscription. Ciraltos LLC and its affiliates, including My Cloud Coach, aren't responsible for any costs you incur. See the [Disclaimer](#disclaimer).
+
 ## License
 
 This repository uses two licenses:
@@ -504,7 +506,7 @@ Copyright (c) 2026 Ciraltos LLC.
 
 ## Disclaimer
 
-The code is provided as is, without warranty, for learning purposes. It isn't intended for production use. This project isn't affiliated with or endorsed by Microsoft. Microsoft, Azure, and Microsoft Foundry are trademarks of the Microsoft group of companies.
+The code is provided as is, without warranty, for learning purposes. It isn't intended for production use. You run the demos in your own Azure subscription and at your own expense. Ciraltos LLC and its affiliates, including My Cloud Coach, aren't responsible for any Azure or other charges, costs, or damages that result from running the demos, the sample files, or the code in this repository. Review current Azure pricing, monitor your usage, and delete resources you no longer need. This project isn't affiliated with or endorsed by Microsoft. Microsoft, Azure, and Microsoft Foundry are trademarks of the Microsoft group of companies.
 
 ## Connect
 
