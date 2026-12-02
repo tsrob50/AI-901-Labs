@@ -409,18 +409,18 @@ This module has no code. You run sample files through Azure Content Understandin
 
 Content Understanding is a service built into your Foundry resource, not a model you deploy. It calls model deployments you provide: a chat completion model to fill in fields, and an embedding model for training examples. Two portals work with it:
 
-- **Foundry portal ([ai.azure.com](https://ai.azure.com)):** a playground for prebuilt analyzers. It can't create custom analyzers.
-- **Content Understanding Studio ([contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com/)):** the full prebuilt catalog, plus building and testing custom analyzers.
+- **Foundry portal ([ai.azure.com](https://ai.azure.com)):** a playground for some of the prebuilt analyzers, including the document layout, invoice, and call center analyzers. It doesn't include the image or video analyzers, and it can't create custom analyzers.
+- **Content Understanding Studio ([contentunderstanding.ai.azure.com](https://contentunderstanding.ai.azure.com/)):** the full prebuilt catalog, including the image and video analyzers, plus building and testing custom analyzers.
 
 All of the sample files are fictional. The companies, people, policy numbers, and the house are invented, and the photo, call, and video are AI-generated.
 
-| File | What it shows | Analyzer in the demo |
-|---|---|---|
-| `claim-form.pdf` | A homeowner claim form with checkboxes, a table of damaged items, and a signature | Layout (`prebuilt-layout`) |
-| `contractor-invoice.pdf` | A roofing contractor invoice with line items, tax, and a total | Invoice (`prebuilt-invoice`) |
-| `storm-damage.jpg` | The storm-damaged house from Module 10 | Image search (`prebuilt-imageSearch`), then a custom analyzer |
-| `customer-call.mp3` | A first-notice-of-loss call between a claims agent and a customer, about 75 seconds | Call center (`prebuilt-callCenter`) |
-| `inspection-walkthrough.mp4` | An adjuster's narrated walkthrough of the house, 60 seconds | Video search (`prebuilt-videoSearch`) |
+| File | What it shows | Analyzer in the demo | Where |
+|---|---|---|---|
+| `claim-form.pdf` | A homeowner claim form with checkboxes, a table of damaged items, and a signature | Document layout (`prebuilt-layout`) | Foundry portal |
+| `contractor-invoice.pdf` | A roofing contractor invoice with line items, tax, and a total | Invoice (`prebuilt-invoice`) | Foundry portal |
+| `storm-damage.jpg` | The storm-damaged house from Module 10 | Image search (`prebuilt-imageSearch`), then a custom analyzer | Content Understanding Studio |
+| `customer-call.mp3` | A first-notice-of-loss call between a claims agent and a customer, about 75 seconds | Call center (`prebuilt-callCenter`) | Foundry portal |
+| `inspection-walkthrough.mp4` | An adjuster's narrated walkthrough of the house, 60 seconds | Video search (`prebuilt-videoSearch`) | Content Understanding Studio |
 
 ### Create the resource and connect Content Understanding
 
@@ -433,7 +433,7 @@ Content Understanding runs in a limited set of regions, so this module uses its 
 5. Open [Content Understanding Studio](https://contentunderstanding.ai.azure.com/) in a new tab and sign in with the same account. If asked, choose the new **Content Understanding** experience.
 6. Select **Settings** (the gear icon) > **+ Add resource**, and select the Foundry resource from step 4.
 7. Make sure **Enable autodeployment for required models if no defaults are available** is selected. Select **Next**, review the model mappings, and select **Save**.
-8. Back in the Foundry portal, go to **Build** > **Models** and check that the new deployments show **Succeeded**: a completion model, a mini model, and an embedding model.
+8. Back in the Foundry portal, go to **Build** > **Models** > **Deployments** and check that three new deployments show **Succeeded**: a completion model, a mini model, and an embedding model. Studio picks the models and names them with a random number at the end, such as `gpt-5-553393`, `gpt-5-mini-977268`, and `text-embedding-3-large-853456`. Your models and numbers may differ.
 
 Portal labels change often. If a label doesn't match, check the current [Content Understanding documentation](https://learn.microsoft.com/azure/ai-services/content-understanding/).
 
@@ -441,20 +441,24 @@ Portal labels change often. If a label doesn't match, check the current [Content
 
 Download the sample files from the `11-content-understanding` folder first.
 
-**Prebuilt analyzers in the Foundry portal:**
+**Documents and audio in the Foundry portal:**
 
-1. In the Foundry portal, go to **Build** > **Deployments** > **AI Services** > **Content Understanding**. In some versions of the portal, this is under **Models**.
-2. Select **Layout** and drop in `claim-form.pdf`. Look for the damaged items table and the checkboxes, which come back as selection marks.
-3. Select **Invoice** and drop in `contractor-invoice.pdf`. Select a field, like the total, to see its confidence score and where it came from on the page.
-4. Select **Image search** and drop in `storm-damage.jpg` to get a description of the photo.
-5. Select **Call center** and drop in `customer-call.mp3`. Look for the Agent and Customer labels in the transcript, and the summary, sentiment, and topics.
-6. Select **Video search** and drop in `inspection-walkthrough.mp4`. Look at the segments, key frames, and transcript. Video takes the longest to process.
+1. In the Foundry portal, open the **AI Services** page. If you don't see an **AI Services** tab under **Build** > **Models**, select the **Search** box at the top, type `AI services`, and under **Product navigation** select **AI Services (build/models/ai-services)**.
+2. Select **Content Understanding - Document Layout Analyzer** and drop in `claim-form.pdf`. Look for the damaged items table and the checkboxes, which come back as selection marks.
+3. Go back to the AI Services list, select **Content Understanding - Invoice Analyzer**, and drop in `contractor-invoice.pdf`. Select a field, like the total, to see its confidence score and where it came from on the page.
+4. Go back to the AI Services list, select **Content Understanding - Call Center Analyzer**, and drop in `customer-call.mp3`. Look for the Agent and Customer labels in the transcript, and the summary, sentiment, and topics.
 
-If an analyzer isn't listed in the Foundry playground, run it in Content Understanding Studio instead. The Foundry playground offers only part of the prebuilt catalog.
+**Images and video in Content Understanding Studio:**
+
+The Foundry portal doesn't list the image or video analyzers, so run these two in Content Understanding Studio.
+
+1. In Content Understanding Studio, open the list of prebuilt analyzers.
+2. Select the image search analyzer (`prebuilt-imageSearch`) and drop in `storm-damage.jpg` to get a description of the photo.
+3. Select the video search analyzer (`prebuilt-videoSearch`) and drop in `inspection-walkthrough.mp4`. Look at the segments, key frames, and transcript. Video takes the longest to process.
 
 **A custom image analyzer in Content Understanding Studio:**
 
-1. In Content Understanding Studio, select **Create project** > **Extract content and fields with a custom schema**, name the project, and select **Create**.
+1. In Content Understanding Studio, go to the home page and select **Create project** > **Extract content and fields with a custom schema**, name the project, and select **Create**.
 2. Upload `storm-damage.jpg`, and pick a suggested template or start blank.
 3. Add these fields:
 
@@ -479,7 +483,8 @@ The extract method isn't available for images. It only works on documents. If th
 | Auto-deployment fails | Not enough quota for the models in that region | Check your quota, or use another supported region |
 | A video upload is rejected | The video is over 1080p, over 30 minutes, or over 200 MB for a direct upload | Export it at 1080p or lower, or trim it |
 | Weak results for a photo of a form or receipt | Image analyzers aren't built for text-heavy images | Use a document analyzer for photos where the text is the point |
-| An analyzer is missing from the Foundry playground | The Foundry playground has only part of the prebuilt catalog | Run the analyzer in Content Understanding Studio |
+| The **AI Services** tab is missing under **Build** > **Models** | The portal doesn't always show the tab | Search for `AI services` in the top search box and select **AI Services (build/models/ai-services)** |
+| An analyzer is missing from the Foundry portal, like the image or video analyzers | The Foundry portal has only part of the prebuilt catalog | Run the analyzer in Content Understanding Studio |
 
 ### Keep the resource for the capstone
 
