@@ -421,6 +421,7 @@ All of the sample files are fictional. The companies, people, policy numbers, an
 | `storm-damage.jpg` | The storm-damaged house from Module 10 | Image search (`prebuilt-imageSearch`), then a custom analyzer | Content Understanding Studio |
 | `customer-call.mp3` | A first-notice-of-loss call between a claims agent and a customer, about 75 seconds | Call center (`prebuilt-callCenter`) | Foundry portal |
 | `inspection-walkthrough.mp4` | An adjuster's narrated walkthrough of the house, 60 seconds | Video search (`prebuilt-videoSearch`) | Content Understanding Studio |
+| `storm-damage-photo-schema.json` | The field schema for the custom image analyzer, ready to import | Custom analyzer (`stormDamagePhoto`) | Content Understanding Studio |
 
 ### Create the resource and connect Content Understanding
 
@@ -431,7 +432,7 @@ Content Understanding runs in a limited set of regions, so this module uses its 
 3. From the project selector in the top left, select **Create new project** and give it a name.
 4. Select **Advanced options**. Choose the region from step 1, confirm the subscription, pick a resource group or create a new one, and turn off **Set up recommended resources**. Then select **Create**, and select **Let's go** when it finishes.
 5. Open [Content Understanding Studio](https://contentunderstanding.ai.azure.com/) in a new tab and sign in with the same account. If asked, choose the new **Content Understanding** experience.
-6. Select **Settings** (the gear icon) > **+ Add resource**, and select the Foundry resource from step 4.
+6. Select **Settings** (the gear icon in the top right) > **+ Add resource** > **Add Foundry resource**, and select the subscription, resource group, and Foundry resource from step 4.
 7. Make sure **Enable autodeployment for required models if no defaults are available** is selected. Select **Next**, review the model mappings, and select **Save**.
 8. Back in the Foundry portal, go to **Build** > **Models** > **Deployments** and check that three new deployments show **Succeeded**: a completion model, a mini model, and an embedding model. Studio picks the models and names them with a random number at the end, such as `gpt-5-553393`, `gpt-5-mini-977268`, and `text-embedding-3-large-853456`. Your models and numbers may differ.
 
@@ -452,21 +453,23 @@ Download the sample files from the `11-content-understanding` folder first.
 
 The Foundry portal doesn't list the image or video analyzers, so run these two in Content Understanding Studio.
 
-1. In Content Understanding Studio, open the list of prebuilt analyzers.
-2. Select the image search analyzer (`prebuilt-imageSearch`) and drop in `storm-damage.jpg` to get a description of the photo.
-3. Select the video search analyzer (`prebuilt-videoSearch`) and drop in `inspection-walkthrough.mp4`. Look at the segments, key frames, and transcript. Video takes the longest to process.
+1. In Content Understanding Studio, select **Discover** at the top of the page to open the list of prebuilt analyzers.
+2. In **Search prebuilt analyzers**, type `image search`. On the **Image search** card, under **Multimodal, RAG and Search**, select **Try it**.
+3. Drop in `storm-damage.jpg`. **Auto run** usually starts the analysis on its own. If it doesn't, select **Run analysis**. The **Fields** tab shows a summary of the photo.
+4. Go back to **Discover**, search for `video search`, and select **Try it** on the **Video search** card.
+5. Drop in `inspection-walkthrough.mp4`, and select **Run analysis** if it doesn't start on its own. Look at the segments, key frames, and transcript. Video takes the longest to process.
 
 **A custom image analyzer in Content Understanding Studio:**
 
-1. In Content Understanding Studio, go to the home page and select **Create project** > **Extract content and fields with a custom schema**, name the project, and select **Create**.
-2. Upload `storm-damage.jpg`, and pick a suggested template or start blank.
-3. Add these fields:
+1. In Content Understanding Studio, select **Home**, then **Create a custom analyzer** > **Extract content and fields with a custom schema**, name the project, and select **Create**.
+2. Upload `storm-damage.jpg`. In **Choose a template**, select **Image Analysis** (it starts with no fields) and select **Save**.
+3. Add these fields. To skip typing them, select **Import** on the **Schema** tab and choose `storm-damage-photo-schema.json`. The file includes a description for every field and category.
 
 | Field | Method | Values or description |
 |---|---|---|
-| `DamageType` | Classify | roof, siding, window, gutter, tree, other |
-| `Severity` | Classify | minor, moderate, severe |
-| `SafetyHazardVisible` | Classify | yes, no (a ladder, a person on or near the roof, or debris) |
+| `DamageType` | Classify | Roof, Siding, Window, Gutter, Tree, Other |
+| `Severity` | Classify | Minor, Moderate, Severe |
+| `SafetyHazardVisible` | Classify | Yes, No (a ladder against the house, a person on or near the roof, downed wires, or debris) |
 | `DamageDescription` | Generate | One sentence describing the visible damage for a claims adjuster |
 
 4. Select **Save** > **Run analysis** and check the results.
@@ -485,6 +488,7 @@ The extract method isn't available for images. It only works on documents. If th
 | Weak results for a photo of a form or receipt | Image analyzers aren't built for text-heavy images | Use a document analyzer for photos where the text is the point |
 | The **AI Services** tab is missing under **Build** > **Models** | The portal doesn't always show the tab | Search for `AI services` in the top search box and select **AI Services (build/models/ai-services)** |
 | An analyzer is missing from the Foundry portal, like the image or video analyzers | The Foundry portal has only part of the prebuilt catalog | Run the analyzer in Content Understanding Studio |
+| Permission error when you create the custom project | You don't have a data role on the storage account. Owner or Contributor alone doesn't include one | In the Azure portal, open the storage account, select **Access control (IAM)** > **Add role assignment**, and assign yourself **Storage Blob Data Contributor**. Then create the project again |
 
 ### Keep the resource for the capstone
 
