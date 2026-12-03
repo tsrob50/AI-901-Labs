@@ -1,0 +1,61 @@
+{
+	"fieldSchema": {
+		"fields": {
+			"DamageType": {
+				"type": "string",
+				"method": "classify",
+				"description": "The main type of storm damage visible in the photo.",
+				"enum": [
+					"Roof",
+					"Siding",
+					"Window",
+					"Gutter",
+					"Tree",
+					"Other"
+				],
+				"enumDescriptions": {
+					"Roof": "Missing, torn, or lifted shingles, or exposed roof decking.",
+					"Siding": "Cracked, dented, loose, or missing siding.",
+					"Window": "Broken, cracked, or boarded-up windows.",
+					"Gutter": "Bent, loose, or missing gutters or downspouts.",
+					"Tree": "A fallen tree or large branches on or against the house.",
+					"Other": "Visible damage that doesn't fit the other categories."
+				}
+			},
+			"Severity": {
+				"type": "string",
+				"method": "classify",
+				"description": "How severe the visible damage is overall.",
+				"enum": [
+					"Minor",
+					"Moderate",
+					"Severe"
+				],
+				"enumDescriptions": {
+					"Minor": "Small, cosmetic damage, such as a few missing shingles. The home is still protected from weather.",
+					"Moderate": "Noticeable damage to one area that needs repair soon, such as a section of missing shingles.",
+					"Severe": "Large areas of damage or exposed structure, such as roof decking open to the weather. Needs urgent repair."
+				}
+			},
+			"SafetyHazardVisible": {
+				"type": "string",
+				"method": "classify",
+				"description": "Whether the photo shows a safety hazard, such as a ladder against the house, a person on or near the roof, downed wires, or debris on the ground.",
+				"enum": [
+					"Yes",
+					"No"
+				],
+				"enumDescriptions": {
+					"Yes": "At least one safety hazard is visible in the photo.",
+					"No": "No safety hazard is visible in the photo."
+				}
+			},
+			"DamageDescription": {
+				"type": "string",
+				"method": "generate",
+				"description": "One sentence describing the visible damage for a claims adjuster."
+			}
+		},
+		"definitions": {}
+	}
+}
