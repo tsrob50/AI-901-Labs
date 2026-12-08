@@ -1,0 +1,4 @@
+azure-ai-contentunderstanding>=1.1.0,<2.0.0
+azure-ai-projects>=2.0.0,<3.0.0
+azure-identity
+python-dotenv
