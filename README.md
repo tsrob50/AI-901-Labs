@@ -43,6 +43,21 @@ This repository holds the code and sample files for the hands-on modules. It's a
 
 To get the files, download the repository as a zip file, or open a module folder and download the files you need.
 
+### Using the .env.example files
+
+The scripts read their settings, like your project endpoint and model deployment names, from a file named `.env`. Each module with code has a `.env.example` file that lists the settings that module needs, with a comment for each one.
+
+- **VS Code for the Web:** you don't need `.env.example`. When you open VS Code for the Web from the Foundry portal, it creates a `.env` file at the root of the workspace with your project endpoint. The scripts find it automatically, because they check the module folder first and then each folder above it. If a module needs a setting that file doesn't have, such as a second deployment name, add it to that `.env` file
+- **Any other editor** (for example, VS Code on your own computer):
+  1. In the module folder, make a copy of `.env.example` and name it `.env`. In a terminal: `cp .env.example .env` (macOS or Linux) or `copy .env.example .env` (Windows)
+  2. Open `.env` and replace each placeholder in angle brackets, such as `<resource-name>`, with your own value. Your project endpoint is on the project's overview page in the Foundry portal, and your deployment names are under **Build** > **Models**
+  3. Optional settings are commented out with `#` and show their default values. Remove the `#` only if you want to change one
+  4. Save the file and run the scripts from the module folder
+
+Don't share your `.env` file or commit it to a public repository. It holds details about your Azure resources. The scripts sign in with Microsoft Entra ID, so there are no API keys in it.
+
+Files that start with a dot, like `.env.example`, are hidden by default in Finder on macOS and in File Explorer on Windows. Press Cmd+Shift+. in Finder, or turn on **View** > **Show** > **Hidden items** in File Explorer, to see them.
+
 ## Module 7: Build a Chat App with the Foundry SDK
 
 Four short Python scripts build a terminal chat app step by step with the Microsoft Foundry SDK (`azure-ai-projects`) and the Responses API. The app signs in with Microsoft Entra ID through `DefaultAzureCredential`, so there's no API key in the code.
