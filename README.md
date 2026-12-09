@@ -34,6 +34,7 @@ The series starts with concepts (how AI models work, responsible AI, and the mai
 | 9 | Add Text and Voice to Your App with Microsoft Foundry | [`09-add-text-and-voice`](./09-add-text-and-voice) |
 | 10 | Add Computer Vision to Your App | [`10-add-computer-vision`](./10-add-computer-vision) |
 | 11 | Extract Data from Anything with Azure Content Understanding | [`11-content-understanding`](./11-content-understanding) (sample files, portal demos, no code) |
+| 12 | Build a Complete AI Information Extraction App | [`12-information-extraction-app`](./12-information-extraction-app) (uses the Module 11 sample files) |
 
 New demo files are added as new videos are released.
 
@@ -51,7 +52,7 @@ The scripts read their settings, like your project endpoint and model deployment
 - **Any other editor** (for example, VS Code on your own computer):
   1. In the module folder, make a copy of `.env.example` and name it `.env`. In a terminal: `cp .env.example .env` (macOS or Linux) or `copy .env.example .env` (Windows)
   2. Open `.env` and replace each placeholder in angle brackets, such as `<resource-name>`, with your own value. Your project endpoint is on the project's overview page in the Foundry portal, and your deployment names are under **Build** > **Models**
-  3. Optional settings are commented out with `#` and show their default values. Remove the `#` only if you want to change one
+  3. Settings marked **Optional** already show the default value the scripts use. Change one only if yours is different, such as a deployment name with a number on the end. A line that starts with `#` is turned off. Remove the `#` to use it
   4. Save the file and run the scripts from the module folder
 
 Don't share your `.env` file or commit it to a public repository. It holds details about your Azure resources. The scripts sign in with Microsoft Entra ID, so there are no API keys in it.
@@ -132,6 +133,23 @@ All of the sample files are fictional. The companies, people, policy numbers, an
 | `customer-call.mp3` | A first-notice-of-loss call between a claims agent and a customer, about 75 seconds | Call center analyzer (`prebuilt-callCenter`) and audio search analyzer (`prebuilt-audioSearch`) |
 | `inspection-walkthrough.mp4` | An adjuster's narrated walkthrough of the house, about 60 seconds | Video search analyzer (`prebuilt-videoSearch`) |
 | `storm-damage-photo-schema.json` | The field schema for the custom image analyzer (DamageType, Severity, SafetyHazardVisible, and DamageDescription), ready to import | The custom `stormDamagePhoto` analyzer in Content Understanding Studio |
+
+The Module 12 scripts read these sample files from this folder, so keep them here.
+
+## Module 12: Build a Complete AI Information Extraction App
+
+Three short Python scripts turn the Module 11 portal demos into code with the Azure Content Understanding client library (`azure-ai-contentunderstanding`). The last script is a claim intake app: it sends all five claim files to the right analyzers, builds one claim record, flags low-confidence values for a person to review, and has a `gpt-5` deployment write a summary for the adjuster. Everything signs in with Microsoft Entra ID through `DefaultAzureCredential`, so there are no API keys in the code.
+
+This module uses the Foundry resource, model deployments, and custom `stormDamagePhoto` analyzer from Module 11, and reads the sample files from the `11-content-understanding` folder.
+
+| File | What it shows |
+|---|---|
+| `requirements.txt` | The packages: `azure-ai-contentunderstanding`, `azure-ai-projects`, `azure-identity`, and `python-dotenv` |
+| `.env.example` | Settings template for editors other than VS Code for the Web |
+| `common.py` | Shared settings used by all three scripts. Reads `.env`, works out the Content Understanding endpoint from the project endpoint, creates the Content Understanding client, and sends a local file to an analyzer and waits for the result |
+| `01_analyze_invoice.py` | Send the contractor invoice to the invoice analyzer (`prebuilt-invoice`) and print each field with its confidence score |
+| `02_analyze_media.py` | Send the photo to the custom `stormDamagePhoto` analyzer, the call to the call center analyzer (`prebuilt-callCenter`), and the video to the video search analyzer (`prebuilt-videoSearch`), and print what comes back for each |
+| `03_claim_app.py` | The claim intake app. Routes each file to an analyzer, saves `claim-record.json` with a needs review list, and saves an adjuster summary from `gpt-5` as `claim-summary-AI-generated.md`, labeled as an AI-generated draft |
 
 ## Costs
 
