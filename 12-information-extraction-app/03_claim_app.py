@@ -30,6 +30,16 @@ from common import (
 
 OUTPUT_FOLDER = Path(__file__).parent
 
+# Check for the gpt-5 deployment name before analyzing anything, so the app
+# doesn't spend time on all five files and then fail at the summary step.
+if not CHAT_DEPLOYMENT:
+    raise SystemExit(
+        "AZURE_MODEL_DEPLOYMENT_NAME isn't set. Add it to your .env file with the full "
+        "name of the gpt-5 deployment, including the number on the end. "
+        "Find it in the Foundry portal under Build > Models."
+    )
+print(f"Summary model deployment: {CHAT_DEPLOYMENT}\n")
+
 # ---------------------------------------------------------------------------
 # Step 1, route: which analyzer handles which file.
 # Want a different analyzer for a file? Change one line.
